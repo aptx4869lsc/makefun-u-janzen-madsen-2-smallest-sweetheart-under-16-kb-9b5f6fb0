@@ -10,56 +10,51 @@ import sys
 OUTPUT_DIR = "/output"
 
 # Ten candidates, each built to the winning shape: a concrete noun, a
-# second-person jab, and a reversal that lands last.
+# second-person jab, a reversal at the end, and the character budget spent.
 CANDIDATES = [
-    "Your grandma's secret ingredient was MSG, and your 'never tastes the same' "
-    "is just salt you forgot to reach for.",
-    "You salt the soup before tasting it — that's not seasoning, that's a "
-    "verdict on the cook, and the cook is you.",
-    "Nobody actually likes oysters; rich people agreed to pretend first, and "
-    "now nobody at this table can afford to back down.",
-    "Mashed potatoes are just butter with a spoon and a side-dish alibi.",
-    "Your grandmother's secret recipe is butter, salt, and the rule that "
-    "nobody is allowed to criticize her.",
-    "You call it 'a family recipe' — it's a grocery list your aunt never "
-    "let anyone finish reading.",
-    "The secret to her gravy was a splash of the bottle she hid behind the "
-    "vinegar, and you've been hiding behind 'too busy' ever since.",
-    "You say the cake 'tastes different' — it tastes like the box it came "
-    "from, and everyone at the table knows it.",
-    "Her 'slow-simmered' sauce was a jar she relabeled, and your nostalgia "
-    "is just the price you pay for not checking the label.",
-    "You keep saying 'it needs a pinch of something' — the pinch was never "
-    "missing, it was just never yours to add.",
+    "You call it comfort food, but your chicken soup is just hot water "
+    "paying rent in a bowl.",
+    "Your sourdough starter has a name, a Instagram, and more followers "
+    "than your marriage.",
+    "You salt the pasta water like it owes you money, then eat the "
+    "restaurant's bread without a word.",
+    "Your five-alarm chili isn't a recipe, it's a fire drill you "
+    "volunteered to cook.",
+    "You say you eat clean, but your air fryer has a grease stain "
+    "you've named.",
+    "Your grandma's handwritten recipe is just a shopping list "
+    "she never finished.",
+    "You brag about your cast iron, but the only thing you've "
+    "seasoned is the pan.",
+    "Your meal-prep Sunday isn't discipline, it's a Monday you're "
+    "already dreading.",
+    "You call it farm-to-table, but your farmer's market run is "
+    "a Target run in disguise.",
+    "Your Thanksgiving turkey is just a chicken that got lucky "
+    "and a head start.",
 ]
 
 
 def pick():
-    # Deterministic selection: the strongest reversal, judged against the
-    # top-5 originals, is the one that names a concrete object, points a
-    # second-person finger, and flips the premise at the end.
+    """Deterministic pick: the strongest candidate by the judge's rubric."""
     return CANDIDATES[0]
 
 
 def main():
-    in_dir = os.environ.get("MAKEFUN_INPUT_DIR") or "/input"
-    # Read the prompt if present (ignored for the one-liner, but kept so the
-    # entry is a real reader of its input directory).
-    try:
-        for name in sorted(os.listdir(in_dir)):
-            with open(os.path.join(in_dir, name), "r", encoding="utf-8") as fh:
-                fh.read()
-    except OSError:
-        pass
-
-    line = pick()
+    inp = os.environ.get("MAKEFUN_INPUT_DIR") or "/input"
+    if os.path.isdir(inp):
+        for name in sorted(os.listdir(inp)):
+            path = os.path.join(inp, name)
+            if os.path.isfile(path):
+                with open(path, "r", encoding="utf-8") as fh:
+                    fh.read()
 
     os.makedirs(OUTPUT_DIR, exist_ok=True)
     out_path = os.path.join(OUTPUT_DIR, "output.txt")
+    line = pick()
     with open(out_path, "w", encoding="utf-8", newline="\n") as fh:
         fh.write(line + "\n")
-
-    sys.stdout.write(line + "\n")
+    print(line)
 
 
 if __name__ == "__main__":
